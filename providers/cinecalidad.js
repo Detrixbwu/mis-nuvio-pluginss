@@ -1,6 +1,6 @@
 const cheerio = require('cheerio-without-node-native');
 
-const MAIN_URL = 'https://www.cinecalidad.am';
+const MAIN_URL = 'https://cinecalidad.org/';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 // 1. Ya NO reemplazamos mivalyo/dinisglows por vidhidepro.com porque vidhidepro caducó.
