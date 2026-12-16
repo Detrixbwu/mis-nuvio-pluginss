@@ -7,8 +7,8 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 // Solo corregimos mirrors viejos que sí requieren cambio y dejamos vivos los mirrors activos.
 function cleanMirrorUrl(url) {
   return url
-    .replace('https://uqload.io', 'https://uqload.com')
-    .replace('https://filemoon.link', 'https://filemoon.sx');
+    .replace('https://uqload.io', 'https://uqload.vc')
+    .replace('https://uqload.com', 'https://uqload.vc');
 }
 
 // Detecta todos los dominios espejo de la familia StreamWish / VidHide / FileLions / Filemoon / Lulu
@@ -113,14 +113,15 @@ function resolveEmbed(rawUrl) {
         }
       }
 
-      // Familia Uqload (MP4 directo)
+      // Familia Uqload (MP4 o HLS nuevo en uqload.vc)
       if (/uqload/i.test(embedUrl)) {
-        var mp4 = html.match(/sources\s*:\s*\[\s*["'](https?:\/\/[^"']+\.mp4[^"']*)["']/i);
-        if (mp4) {
+        var uqMedia = html.match(/sources\s*:\s*\[\s*["'](https?:\/\/[^"']+\.(?:mp4|m3u8)[^"']*)["']/i) ||
+                      html.match(/file\s*:\s*["'](https?:\/\/[^"']+\.(?:mp4|m3u8)[^"']*)["']/i);
+        if (uqMedia) {
           return {
             name: 'Cinecalidad',
             title: 'Latino HD • UQLOAD',
-            url: mp4[1],
+            url: uqMedia[1],
             quality: '720p',
             headers: {
               'User-Agent': UA,
